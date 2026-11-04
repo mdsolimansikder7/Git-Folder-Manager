@@ -1,0 +1,334 @@
+{
+  "name": "git-folder-manage",
+  "displayName": "Git Folder Manager",
+  "description": "Commit and push selected folders, files, or multi-selections to GitHub straight from the VS Code Explorer.",
+  "version": "1.0.3",
+  "publisher": "mdsolimansikder07",
+  "author": "Md Soliman Sikder <mdsolimansikder62@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "push",
+    "folder",
+    "commit"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitFolderManager",
+          "title": "Git Folder Manager",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitFolderManager": [
+        {
+          "id": "gitFolderManager.changes",
+          "name": "Changes",
+          "icon": "media/icon.svg"
+        },
+        {
+          "id": "gitFolderManager.actions",
+          "name": "Actions",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitFolderManager.refreshChanges",
+        "title": "Refresh Changes",
+        "category": "Git Folder Manager",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitFolderManager.pushChecked",
+        "title": "Push Checked Items",
+        "category": "Git Folder Manager",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitFolderManager.pushTreeNode",
+        "title": "Push This",
+        "category": "Git Folder Manager",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitFolderManager.clearChecked",
+        "title": "Clear Selection",
+        "category": "Git Folder Manager",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "gitFolderManager.showAllFiles",
+        "title": "Show All Files",
+        "category": "Git Folder Manager",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "gitFolderManager.showChangedOnly",
+        "title": "Show Changed Files Only",
+        "category": "Git Folder Manager",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "gitFolderManager.pushFolder",
+        "title": "Push Folder to GitHub",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.pushFile",
+        "title": "Push File to GitHub",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.pushSelected",
+        "title": "Push Selected Files and Folders",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.pushWorkspace",
+        "title": "Push Workspace",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.selectRepository",
+        "title": "Select GitHub Repository",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.selectBranch",
+        "title": "Select Branch",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.createRepository",
+        "title": "Create Repository",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.viewGitStatus",
+        "title": "View Git Status",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.viewChanges",
+        "title": "View Changes",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.openSettings",
+        "title": "Open Settings",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.resetDialogPreferences",
+        "title": "Reset Dialog Preferences",
+        "category": "Git Folder Manager"
+      },
+      {
+        "command": "gitFolderManager.openManager",
+        "title": "Open Git Folder Manager",
+        "category": "Git Folder Manager"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gitFolderManager.pushTreeNode",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitFolderManager.pushChecked",
+          "when": "view == gitFolderManager.changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitFolderManager.clearChecked",
+          "when": "view == gitFolderManager.changes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitFolderManager.showAllFiles",
+          "when": "view == gitFolderManager.changes && !gitFolderManager.showAll",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitFolderManager.showChangedOnly",
+          "when": "view == gitFolderManager.changes && gitFolderManager.showAll",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitFolderManager.refreshChanges",
+          "when": "view == gitFolderManager.changes",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitFolderManager.pushTreeNode",
+          "when": "view == gitFolderManager.changes",
+          "group": "inline"
+        },
+        {
+          "command": "gitFolderManager.pushTreeNode",
+          "when": "view == gitFolderManager.changes",
+          "group": "gitFolderManager@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gitFolderManager.pushFolder",
+          "when": "explorerResourceIsFolder && !explorerResourceIsRoot && !listMultiSelection && config.gitFolderManager.enableFolderPush",
+          "group": "gitFolderManager@1"
+        },
+        {
+          "command": "gitFolderManager.pushWorkspace",
+          "when": "explorerResourceIsRoot && !listMultiSelection",
+          "group": "gitFolderManager@1"
+        },
+        {
+          "command": "gitFolderManager.pushFile",
+          "when": "!explorerResourceIsFolder && !listMultiSelection && config.gitFolderManager.enableFilePush",
+          "group": "gitFolderManager@1"
+        },
+        {
+          "command": "gitFolderManager.pushSelected",
+          "when": "listMultiSelection && config.gitFolderManager.enableMultiSelectPush",
+          "group": "gitFolderManager@1"
+        },
+        {
+          "command": "gitFolderManager.selectRepository",
+          "when": "explorerResourceIsFolder && !listMultiSelection",
+          "group": "gitFolderManager@2"
+        },
+        {
+          "command": "gitFolderManager.viewGitStatus",
+          "when": "!listMultiSelection",
+          "group": "gitFolderManager@3"
+        },
+        {
+          "command": "gitFolderManager.openManager",
+          "when": "!listMultiSelection",
+          "group": "gitFolderManager@4"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "gitFolderManager.pushFile",
+          "when": "resourceScheme == file && config.gitFolderManager.enableFilePush",
+          "group": "gitFolderManager@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "gitFolderManager.pushFile",
+          "when": "resourceScheme == file && config.gitFolderManager.enableFilePush",
+          "group": "gitFolderManager@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Folder Manager",
+      "properties": {
+        "gitFolderManager.confirmBeforePush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation (with a change summary) before committing and pushing."
+        },
+        "gitFolderManager.defaultBranch": {
+          "type": "string",
+          "default": "",
+          "description": "Default target branch. Leave empty to use the current local branch."
+        },
+        "gitFolderManager.defaultCommitMessage": {
+          "type": "string",
+          "default": "",
+          "description": "Default commit message. Leave empty to auto-generate one (e.g. 'Update Navbar.tsx')."
+        },
+        "gitFolderManager.autoStageSelectedFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically stage the selected changes. When off, only files you already staged (inside the selection) are committed."
+        },
+        "gitFolderManager.showProgress": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a progress notification while committing and pushing."
+        },
+        "gitFolderManager.rememberRepository": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remember the chosen repository and branch for each project."
+        },
+        "gitFolderManager.showSensitiveFileWarning": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn before pushing files that look sensitive (.env, private keys, tokens)."
+        },
+        "gitFolderManager.enableFilePush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable pushing individual files."
+        },
+        "gitFolderManager.enableFolderPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable pushing folders."
+        },
+        "gitFolderManager.enableMultiSelectPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable pushing multiple selected files and folders."
+        },
+        "gitFolderManager.dontAskAgain.pushConfirmation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip the push confirmation dialog. Never skips authentication, access, or sensitive-file checks."
+        },
+        "gitFolderManager.dontAskAgain.repositorySelection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip the repository/branch picker and use the 'origin' repository with the default/current branch."
+        },
+        "gitFolderManager.dontAskAgain.commitConfirmation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip the commit message prompt and always use the default commit message."
+        },
+        "gitFolderManager.dontAskAgain.permissionReminder": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip the explanatory GitHub permission dialog. VS Code's own sign-in/consent prompt is never skipped."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.4.0"
+  }
+}
